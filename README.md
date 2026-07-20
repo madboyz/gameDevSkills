@@ -2,7 +2,7 @@
 
 游戏开发所用的 **Skills** 与 **Rules** 集合。
 
-- **Skills**（`skills/`）：18 个专项技能，提供特定任务的工作流与脚本
+- **Skills**（`skills/`）：19 个专项技能，提供特定任务的工作流与脚本
 - **Rules**（`rules/`）：7 条 Agent 规则，定义项目约束与协作规范
 
 ---
@@ -29,6 +29,7 @@
 | **dev-plan-tracker** | 按业务模块维护 `doc/plan/` 计划，在模块计划内追加任务节并同步待办总览 |
 | **hybrid-cloud-revision** | 本地上下文 + 云端推理的混合文档修订（xlsx、docx、md 等） |
 | **skill-creator** | 创建、维护 Agent Skill 的流程与规范 |
+| **imagegen-config** | 通过自定义 OpenAI 兼容 Images API 端点（代理/网关/base URL/API Key）路由图片生成请求 |
 
 ---
 
@@ -54,6 +55,7 @@
 | **dev-plan-tracker** | `skills/dev-plan-tracker/` | 维护本项目开发计划与交接记录。修改代码、实现功能、修复 bug、补齐功能、重构、调整接口或同步文档时，按主修改模块路径定位 `doc/plan/<模块分类>/` 下的模块计划（默认 `模块计划.md`），在「任务记录」追加任务节并更新「待办总览」，记录目标、已完成、缺失、验证与接手建议；`scene/map` 等子模块有专门文件映射，不再每次任务新建独立计划文件，且不替代 `doc/` 专题设计文档。 |
 | **hybrid-cloud-revision** | `skills/hybrid-cloud-revision/` | 本地-云端混合文档修订。本地完成索引与摘要后，将最小必要数据包发送云端进行跨文件一致性修订、政策/业务措辞改写或最终定稿，再回写本地并复核。 |
 | **skill-creator** | `skills/skill-creator/` | 创建与维护 Agent Skill 的指南。包含技能结构（SKILL.md、scripts、references、assets）、渐进式披露设计、创建流程（理解需求 → 规划资源 → 初始化 → 编辑 → 打包 → 迭代），以及 init_skill.py、package_skill.py 等脚本用法。 |
+| **imagegen-config** | `skills/imagegen-config/` | 通过自定义 OpenAI 兼容 Images API 端点路由图片生成请求。使用 `invoke_imagegen.ps1` 包装系统 `imagegen` CLI，将 `IMAGEGEN_BASE_URL` / `IMAGEGEN_API_KEY` 映射为子进程环境变量；不修改系统脚本、不打印或提交 API Key，支持 `--dry-run` 校验。 |
 
 ---
 
@@ -86,8 +88,9 @@
 - **dev-plan-tracker**：模块计划与任务交接记录
 - **hybrid-cloud-revision**：本地-云端混合文档修订
 
-### 技能管理
+### 技能与工具
 - **skill-creator**：创建与管理技能
+- **imagegen-config**：自定义 Images API 端点配置与调用
 
 ---
 
