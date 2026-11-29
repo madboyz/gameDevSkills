@@ -2,7 +2,7 @@
 
 游戏开发所用的 **Skills** 与 **Rules** 集合。
 
-- **Skills**（`skills/`）：19 个专项技能，提供特定任务的工作流与脚本
+- **Skills**（`skills/`）：20 个专项技能，提供特定任务的工作流与脚本
 - **Rules**（`rules/`）：7 条 Agent 规则，定义项目约束与协作规范
 
 ---
@@ -28,6 +28,7 @@
 | **logic-req-doc** | 根据策划 docx、配置表、协议生成前后端职责清晰的逻辑需求文档 |
 | **dev-plan-tracker** | 按业务模块维护 `doc/plan/` 计划，在模块计划内追加任务节并同步待办总览 |
 | **hybrid-cloud-revision** | 本地上下文 + 云端推理的混合文档修订（xlsx、docx、md 等） |
+| **svn-game-development** | SVN 游戏工程安全开发、变更基线、资源及 .meta 保护、冲突检查与任务验收 |
 | **skill-creator** | 创建、维护 Agent Skill 的流程与规范 |
 | **imagegen-config** | 通过自定义 OpenAI 兼容 Images API 端点（代理/网关/base URL/API Key）路由图片生成请求 |
 
@@ -54,6 +55,7 @@
 | **logic-req-doc** | `skills/logic-req-doc/` | 根据策划 `.docx`、配置表（AllFilenamePara.d.ts / tb.d.tstype）、参考代码与 netdata 协议（PB*.ts / *.proto），生成含读表伪逻辑、协议时序、前后端职责划分的详细逻辑需求文档。 |
 | **dev-plan-tracker** | `skills/dev-plan-tracker/` | 维护本项目开发计划与交接记录。修改代码、实现功能、修复 bug、补齐功能、重构、调整接口或同步文档时，按主修改模块路径定位 `doc/plan/<模块分类>/` 下的模块计划（默认 `模块计划.md`），在「任务记录」追加任务节并更新「待办总览」，记录目标、已完成、缺失、验证与接手建议；`scene/map` 等子模块有专门文件映射，不再每次任务新建独立计划文件，且不替代 `doc/` 专题设计文档。 |
 | **hybrid-cloud-revision** | `skills/hybrid-cloud-revision/` | 本地-云端混合文档修订。本地完成索引与摘要后，将最小必要数据包发送云端进行跨文件一致性修订、政策/业务措辞改写或最终定稿，再回写本地并复核。 |
+| **svn-game-development** | `skills/svn-game-development/` | 面向 Codex 本地 SVN 游戏工程，遵循 Cocos、FairyGUI、TypeScript 开发规则，识别工作副本、检查变更、保护资源及 .meta、处理冲突，默认不提交、不回滚、不更新。 |
 | **skill-creator** | `skills/skill-creator/` | 创建与维护 Agent Skill 的指南。包含技能结构（SKILL.md、scripts、references、assets）、渐进式披露设计、创建流程（理解需求 → 规划资源 → 初始化 → 编辑 → 打包 → 迭代），以及 init_skill.py、package_skill.py 等脚本用法。 |
 | **imagegen-config** | `skills/imagegen-config/` | 通过自定义 OpenAI 兼容 Images API 端点路由图片生成请求。使用 `invoke_imagegen.ps1` 包装系统 `imagegen` CLI，将 `IMAGEGEN_BASE_URL` / `IMAGEGEN_API_KEY` 映射为子进程环境变量；不修改系统脚本、不打印或提交 API Key，支持 `--dry-run` 校验。 |
 
@@ -79,6 +81,7 @@
 - **atlas-packer**：图集打包
 
 ### 代码与开发
+- **svn-game-development**：SVN 游戏工程安全开发与变更检查
 - **source-code-reference**：源码参考优先
 - **refactor-func-click**：点击事件重构
 - **karpathy-guidelines**：编码行为准则
